@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100d16"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IRON LOG"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<title>IRON LOG</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div><div class="eyebrow">YOUR PERSONAL TRAINING COMPANION</div><h1>IRON <span>LOG.</span></h1></div>
+  <div class="mark">IL</div>
+</header>
+<nav class="tabs">
+  <button class="tab active" data-tab="workouts">Workouts</button><button class="tab" data-tab="progress">Progress</button><button class="tab" data-tab="cardio">Cardio</button>
+</nav>
+<main>
+<section id="workouts" class="view active">
+  <div class="welcome"><div><p class="eyebrow">YOUR PROGRAMME</p><h2>Show up. Build steadily.</h2><p class="muted">Three sessions · Monday / Wednesday / Friday</p></div><div class="streak">A/B/C</div></div>
+  <div class="day-switch">
+    <button class="day active" data-day="A">DAY A <small>BACK + BICEPS</small></button>
+    <button class="day" data-day="B">DAY B <small>SHOULDERS + CHEST</small></button>
+    <button class="day" data-day="C">DAY C <small>BACK + ARMS</small></button>
+  </div>
+  <div class="session-head"><div><p class="eyebrow" id="dayLabel">DAY A</p><h2 id="dayTitle">Back &amp; Biceps</h2></div><span class="pill">15 MIN ZONE 2</span></div>
+  <div id="exerciseList"></div>
+  <div class="card cardio-card"><div><p class="eyebrow">FINISHER</p><h3>Flat treadmill walk</h3><p class="muted">15 minutes · comfortable conversational pace · 0% incline</p></div><button class="primary" id="startCardio">Start cardio</button></div>
+  <button class="primary full" id="finishWorkout">Finish session</button>
+</section>
+<section id="progress" class="view">
+  <p class="eyebrow">YOUR TRAINING HISTORY</p><h2>Progress</h2><div class="stats"><div class="card"><strong id="sessionCount">0</strong><span>Sessions logged</span></div><div class="card"><strong id="setCount">0</strong><span>Sets completed</span></div></div>
+  <div class="card"><h3>Recent sessions</h3><div id="history" class="history muted">Your completed sessions will appear here.</div></div>
+  <div class="card"><h3>Exercise log</h3><p class="muted">Your latest recorded weights and reps.</p><div id="exerciseHistory" class="history muted">No exercise entries yet.</div></div>
+  <button class="secondary full" id="exportData">Export my data</button>
+</section>
+<section id="cardio" class="view">
+  <p class="eyebrow">AEROBIC FITNESS</p><h2>Zone 2 cardio</h2>
+  <div class="card timer-card"><div class="eyebrow">FLAT TREADMILL WALK</div><div id="timer" class="timer">15:00</div><p class="muted">0% incline · steady pace · you should be able to speak in sentences.</p><div class="timer-actions"><button class="primary" id="timerStart">Start</button><button class="secondary" id="timerReset">Reset</button></div></div>
+  <div class="card"><h3>Log a walk</h3><label>Minutes<input id="walkMinutes" type="number" min="1" max="180" value="15"></label><label>Notes (optional)<input id="walkNotes" type="text" placeholder="How did it feel?"></label><button class="primary full" id="saveWalk">Save cardio session</button><div id="walkHistory" class="history muted"></div></div>
+</section>
+</main>
+<footer>IRON LOG <span>·</span> TRAIN SMART. TRACK EVERYTHING.</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
